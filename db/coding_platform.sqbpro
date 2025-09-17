@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?><sqlb_project><db path="coding_platform.db" readonly="0" foreign_keys="1" case_sensitive_like="0" temp_store="0" wal_autocheckpoint="1000" synchronous="2"/><attached/><window><main_tabs open="structure browser pragmas query" current="1"/></window><tab_structure><column_width id="0" width="300"/><column_width id="1" width="0"/><column_width id="2" width="100"/><column_width id="3" width="890"/><column_width id="4" width="0"/><expanded_item id="0" parent="1"/><expanded_item id="1" parent="1"/><expanded_item id="2" parent="1"/><expanded_item id="3" parent="1"/></tab_structure><tab_browse><table title="users" custom_title="0" dock_id="3" table="4,5:mainusers"/><dock_state state="000000ff00000000fd00000001000000020000043c000002befc0100000003fb000000160064006f0063006b00420072006f007700730065003101000000000000043c0000000000000000fb000000160064006f0063006b00420072006f007700730065003201000000000000043c0000000000000000fb000000160064006f0063006b00420072006f007700730065003301000000000000043c0000011800ffffff000002580000000000000004000000040000000800000008fc00000000"/><default_encoding codec=""/><browse_table_settings><table schema="main" name="problems" show_row_id="0" encoding="" plot_x_axis="" unlock_view_pk="_rowid_" freeze_columns="0"><sort/><column_widths><column index="1" value="29"/><column index="2" value="280"/><column index="3" value="300"/><column index="4" value="300"/></column_widths><filter_values/><conditional_formats/><row_id_formats/><display_formats/><hidden_columns/><plot_y_axes/><global_filter/></table><table schema="main" name="sqlite_sequence" show_row_id="0" encoding="" plot_x_axis="" unlock_view_pk="_rowid_" freeze_columns="0"><sort/><column_widths><column index="1" value="70"/><column index="2" value="29"/></column_widths><filter_values/><conditional_formats/><row_id_formats/><display_formats/><hidden_columns/><plot_y_axes/><global_filter/></table><table schema="main" name="users" show_row_id="0" encoding="" plot_x_axis="" unlock_view_pk="_rowid_" freeze_columns="0"><sort/><column_widths><column index="1" value="29"/><column index="2" value="63"/><column index="3" value="95"/></column_widths><filter_values/><conditional_formats/><row_id_formats/><display_formats/><hidden_columns/><plot_y_axes/><global_filter/></table></browse_table_settings></tab_browse><tab_sql><sql name="SQL 1*">-- Script to create and populate the MiniLeetCode database
+-- Version 1.0
+
+-- Part 1: Create the table for user accounts
+CREATE TABLE users (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    username TEXT NOT NULL UNIQUE,
+    password_hash TEXT NOT NULL
+);
+
+-- Part 2: Create the table for user login sessions
+CREATE TABLE sessions (
+    session_id TEXT PRIMARY KEY,
+    user_id INTEGER NOT NULL,
+    FOREIGN KEY (user_id) REFERENCES users(id)
+);
+
+-- Part 3: Create the table for the coding problems
+CREATE TABLE problems (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    title TEXT NOT NULL,
+    description TEXT NOT NULL,
+    boilerplate TEXT NOT NULL
+);
+
+-- Part 4: Insert the 10 practice problems into the 'problems' table
+INSERT INTO problems (id, title, description, boilerplate) VALUES
+(1, 'Reverse a String', 'Write a function that reverses a string. The input string is given as an array of characters.', 'class Solution {\n    public String reverseString(String s) {\n        // Your code here\n        return &quot;&quot;;\n    }\n}'),
+(2, 'Two Sum', 'Given an array of integers `nums` and an integer `target`, return indices of the two numbers such that they add up to `target`.', 'import java.util.Arrays;\n\nclass Solution {\n    public int[] twoSum(int[] nums, int target) {\n        // Your code here\n        return new int[]{};\n    }\n}'),
+(3, 'Palindrome Number', 'Given an integer x, return true if x is a palindrome, and false otherwise.', 'class Solution {\n    public boolean isPalindrome(int x) {\n        // Your code here\n        return false;\n    }\n}'),
+(4, 'FizzBuzz', 'Given an integer n, return a string array answer (1-indexed) where for each i from 1 to n: answer[i] == &quot;FizzBuzz&quot; if i is divisible by 3 and 5. answer[i] == &quot;Fizz&quot; if i is divisible by 3. answer[i] == &quot;Buzz&quot; if i is divisible by 5. answer[i] == i (as a string) otherwise.', 'import java.util.List;\nimport java.util.ArrayList;\n\nclass Solution {\n    public List&lt;String&gt; fizzBuzz(int n) {\n        // Your code here\n        return new ArrayList&lt;&gt;();\n    }\n}'),
+(5, 'Find Maximum in Array', 'Given an array of integers, find the maximum value in the array.', 'class Solution {\n    public int findMax(int[] nums) {\n        // Your code here\n        return 0;\n    }\n}'),
+(6, 'Calculate Factorial', 'Write a function to calculate the factorial of a non-negative integer n.', 'class Solution {\n    public long factorial(int n) {\n        // Your code here\n        return 0;\n    }\n}'),
+(7, 'Fibonacci Number', 'The Fibonacci numbers, commonly denoted F(n), form a sequence such that each number is the sum of the two preceding ones, starting from 0 and 1. F(0) = 0, F(1) = 1. F(n) = F(n - 1) + F(n - 2), for n &gt; 1. Given n, calculate F(n).', 'class Solution {\n    public int fib(int n) {\n        // Your code here\n        return 0;\n    }\n}'),
+(8, 'Check for Prime Number', 'Given an integer, write a function to determine if it is a prime number.', 'class Solution {\n    public boolean isPrime(int n) {\n        // Your code here\n        return false;\n    }\n}'),
+(9, 'Remove Duplicates from Sorted Array', 'Given a sorted array `nums`, remove the duplicates in-place such that each element appears only once and return the new length.', 'class Solution {\n    public int removeDuplicates(int[] nums) {\n        // Your code here\n        return 0;\n    }\n}'),
+(10, 'Valid Parentheses', 'Given a string `s` containing just the characters ''('', '')'', ''{'', ''}'', ''['' and '']'', determine if the input string is valid. An input string is valid if: Open brackets must be closed by the same type of brackets. Open brackets must be closed in the correct order. Every close bracket has a corresponding open bracket of the same type.', 'import java.util.Stack;\n\nclass Solution {\n    public boolean isValid(String s) {\n        // Your code here\n        return false;\n    }\n}');</sql><current_tab id="0"/></tab_sql></sqlb_project>

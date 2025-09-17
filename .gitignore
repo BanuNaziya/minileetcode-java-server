@@ -1,0 +1,22 @@
+# Compiled Java class files
+*.class
+
+# Logs
+*.log
+
+# Package Files #
+*.jar
+*.war
+
+# Virtual machine crash logs
+hs_err_pid*
+
+# Local database file - Do not commit the database
+/db/coding_platform.db
+/db/coding_platform.db-journal
+
+# Temporary code execution directory
+/temp/
+
+# Compiled output directory created by 'javac -d .'
+/com/
